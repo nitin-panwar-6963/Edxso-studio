@@ -27,6 +27,17 @@ jobs:
           pip install ruff
           ruff check --fix api/app
 
+      - name: Prepare CI env file for compose validation
+        run: |
+          if [ -f .env.example ]; then
+            cp .env.example .env
+          elif [ ! -f .env ]; then
+            cat <<'EOF' > .env
+          REDIS_URL=redis://redis:6379/0
+          JOB_SLEEP_MIN=30
+          EOF
+          fi
+
       - name: Validate docker-compose config
         run: docker compose config -q
 
