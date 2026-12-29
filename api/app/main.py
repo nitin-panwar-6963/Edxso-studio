@@ -108,7 +108,7 @@ def create_job(
             retry=Retry(max=MAX_RETRIES, interval=[5, 15]),
             job_id=job_id,
         )
-    except Exception:
+    except Exception: # noqa: BLE001 — refund reserved credits on any enqueue failure
         refund_credits(payload.user_id, JOB_COST_CREDITS, job_id)
         job["status"] = "failed"
         job["error"] = "enqueue_failed_refunded"
