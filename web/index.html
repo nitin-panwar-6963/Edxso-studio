@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EDXSO Studio Demo</title>
+</head>
+<body>
+  <h2>EDXSO Video Studio (Minimal Demo)</h2>
+  <input id="userId" value="u1" placeholder="User ID" />
+  <input id="product" value="Smart Watch" placeholder="Product Name" />
+  <button onclick="createJob()">Generate Video</button>
+  <button onclick="loadWallet()">Check Wallet</button>
+  <pre id="out"></pre>
+  <script>
+    const API = "http://localhost:8000";
+    const out = (v) => (document.getElementById("out").textContent = JSON.stringify(v, null, 2));
+
+    async function loadWallet() {
+      const u = document.getElementById("userId").value;
+      const r = await fetch(`${API}/api/wallet/${u}`);
+      out(await r.json());
+    }
+
+    async function createJob() {
+      const u = document.getElementById("userId").value;
+      const p = document.getElementById("product").value;
+      const r = await fetch(`${API}/api/generate`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": crypto.randomUUID() },
+        body: JSON.stringify({ user_id: u, product_name: p, force_fail_once: false })
+      });
+      const data = await r.json();
+      out(data);
+      if (data.job_id) pollJob(data.job_id);
+    }
+
+    async function pollJob(id) {
+      const timer = setInterval(async () => {
+        const r = await fetch(`${API}/api/jobs/${id}`);
+        const data = await r.json();
+        out(data);
+        if (data.status === "completed" || data.status === "failed") clearInterval(timer);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
