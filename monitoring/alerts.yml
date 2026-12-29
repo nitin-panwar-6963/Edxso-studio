@@ -1,0 +1,29 @@
+groups:
+  - name: edxso_incidents
+    rules:
+      - alert: ApiDown
+        expr: up{job="edxso-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "EDXSO API target is down"
+          description: "Prometheus cannot scrape /metrics from api:8000 for 1 minute."
+
+      - alert: HighJobFailureRate
+        expr: increase(edxso_job_events_total{status="failed"}[5m]) > 3
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Elevated video job failures in last 5 minutes"
+          description: "More than 3 jobs failed in a 5-minute window."
+
+      - alert: StalledJobQueue
+        expr: increase(edxso_job_events_total{status="queued"}[5m]) > 10 and rate(edxso_job_events_total{status="completed"}[5m]) == 0
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Video job queue appears stalled"
+          description: "Jobs queued over 5 minutes with zero completions."
