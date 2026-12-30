@@ -1,98 +1,209 @@
-🚀 Edxso-Studio | AWS Infrastructure & DevOps Automation
+<!-- ===================================================== -->
+
+<!-- EDXSO-STUDIO | AWS CLOUD & DEVOPS AUTOMATION -->
+
+<!-- ===================================================== -->
 
 <div align="center">
 
-!AWS !Terraform !Docker !FastAPI !Redis !Prometheus !Grafana
+<h1>🚀 EDXSO-STUDIO</h1>
 
-Building Scalable, Secure & Automated Cloud Infrastructure
+<h3>AWS Infrastructure & DevOps Automation</h3>
 
-Terraform | AWS | Docker | Python | FastAPI | Redis | Prometheus | Grafana
+<p>
+Building Scalable • Secure • Automated Cloud Infrastructure
+</p>
+
+<img src="https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws" />
+<img src="https://img.shields.io/badge/TERRAFORM-IaC-844FBA?style=for-the-badge&logo=terraform" />
+<img src="https://img.shields.io/badge/DOCKER-Containers-2496ED?style=for-the-badge&logo=docker" />
+<img src="https://img.shields.io/badge/FASTAPI-Backend-009688?style=for-the-badge&logo=fastapi" />
+<img src="https://img.shields.io/badge/REDIS-Queue-DC382D?style=for-the-badge&logo=redis" />
+<img src="https://img.shields.io/badge/PROMETHEUS-Monitoring-E6522C?style=for-the-badge&logo=prometheus" />
+<img src="https://img.shields.io/badge/GRAFANA-Dashboard-F46800?style=for-the-badge&logo=grafana" />
+
+<br/><br/>
+
+<img src="https://skillicons.dev/icons?i=aws,terraform,docker,python,redis,nginx,prometheus,grafana,githubactions" />
+
+<br/><br/>
+
+<strong>⚡ CLOUD ENGINEERING | DEVOPS | INFRASTRUCTURE AUTOMATION</strong>
 
 </div>
 
-🌐 Project Overview
+<h2 align="center">🌐 01 | PROJECT OVERVIEW</h2>
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center">
+<h3>☁️ CLOUD</h3>
+AWS Infrastructure
+</td>
+<td align="center">
+<h3>⚙️ AUTOMATION</h3>
+Terraform IaC
+</td>
+<td align="center">
+<h3>🐳 DEPLOYMENT</h3>
+Docker Containers
+</td>
+</tr>
+<tr>
+<td align="center">
+<h3>📊 MONITORING</h3>
+Prometheus
+</td>
+<td align="center">
+<h3>📈 VISUALIZATION</h3>
+Grafana
+</td>
+<td align="center">
+<h3>🛡️ SECURITY</h3>
+AWS WAF
+</td>
+</tr>
+</table>
+
+</div>
 
 Edxso-Studio is an AWS cloud infrastructure and DevOps automation project designed to deploy, manage, secure, and monitor containerized applications.
 
-The project integrates Infrastructure as Code (IaC), containerization, background job processing, cloud security, monitoring, and automated deployment into a unified DevOps workflow.
+The project combines:
 
-🎯 Project Objectives
-Automate AWS infrastructure provisioning using Terraform.
-Deploy containerized applications using Docker.
-Implement scalable backend services with FastAPI.
-Process background jobs using Redis and RQ workers.
-Protect application traffic using AWS WAF.
-Monitor infrastructure and application metrics.
-Automate infrastructure validation using GitHub Actions.
-Evaluate application performance using k6.
-🏗️ Cloud Infrastructure Architecture
+Infrastructure as Code.
+AWS cloud provisioning.
+Docker containerization.
+FastAPI backend services.
+Redis-based background processing.
+AWS WAF security.
+Prometheus monitoring.
+Grafana dashboards.
+GitHub Actions automation.
+k6 performance testing.
+
+<h2 align="center">🏗️ 02 | 3D CLOUD ARCHITECTURE</h2>
 
 <div align="center">
 
-!Architecture Technologies
+<img src="https://skillicons.dev/icons?i=aws,terraform,docker,python,redis,nginx,prometheus,grafana" />
+
+<h3>☁️ AWS INFRASTRUCTURE TOPOLOGY</h3>
 
 </div>
 
-Architecture Flow
 text
-                    ┌─────────────────┐
-                    │      USERS      │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │     AWS WAF     │
-                    │ Security Layer  │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │       ALB       │
-                    │ Load Balancer   │
-                    └────────┬────────┘
-                             │
-              ┌──────────────▼──────────────┐
-              │           AWS VPC           │
-              │                             │
-              │        EC2 INSTANCE         │
-              │                             │
-              │  ┌───────────────────────┐  │
-              │  │       NGINX           │  │
-              │  │       Port 100        │  │
-              │  └──────────┬────────────┘  │
-              │             │               │
-              │  ┌──────────▼────────────┐  │
-              │  │       FASTAPI         │  │
-              │  │       Port 8000       │  │
-              │  └──────────┬────────────┘  │
-              │             │               │
-              │  ┌──────────▼────────────┐  │
-              │  │        REDIS          │  │
-              │  │     Job Queue         │  │
-              │  └──────────┬────────────┘  │
-              │             │               │
-              │       ┌─────▼─────┐         │
-              │       │ RQ WORKERS│         │
-              │       │    × 3    │         │
-              │       └───────────┘         │
-              │                             │
-              │  ┌───────────┐ ┌─────────┐  │
-              │  │PROMETHEUS │ │ GRAFANA │  │
-              │  │   9090    │ │  3000   │  │
-              │  └───────────┘ └─────────┘  │
-              └─────────────────────────────┘
+                     🌍 INTERNET
+                          |
+                     👥 USERS
+                          |
+                    ┌───────────┐
+                    │  AWS WAF  │
+                    │ SECURITY  │
+                    └─────┬─────┘
+                          |
+                    ┌─────▼─────┐
+                    │    ALB    │
+                    │   LOAD    │
+                    │ BALANCER  │
+                    └─────┬─────┘
+                          |
+              ╔══════════▼══════════╗
+              ║       AWS VPC       ║
+              ║                    ║
+              ║    ┌──────────┐    ║
+              ║    │ EC2      │    ║
+              ║    │ INSTANCE │    ║
+              ║    └────┬─────┘    ║
+              ║         │          ║
+              ║   ┌─────▼─────┐    ║
+              ║   │   NGINX   │    ║
+              ║   │  PORT 100 │    ║
+              ║   └─────┬─────┘    ║
+              ║         │          ║
+              ║   ┌─────▼─────┐    ║
+              ║   │  FASTAPI  │    ║
+              ║   │ PORT 8000 │    ║
+              ║   └─────┬─────┘    ║
+              ║         │          ║
+              ║   ┌─────▼─────┐    ║
+              ║   │   REDIS   │    ║
+              ║   │ JOB QUEUE │    ║
+              ║   └─────┬─────┘    ║
+              ║         │          ║
+              ║   ┌─────▼─────┐    ║
+              ║   │ RQ WORKER │    ║
+              ║   │    × 3    │    ║
+              ║   └───────────┘    ║
+              ║                    ║
+              ║ ┌────────┐ ┌──────┐ ║
+              ║ │PROMETHEUS││GRAFANA│║
+              ║ │  9090  │ │ 3000 │ ║
+              ║ └────────┘ └──────┘ ║
+              ╚════════════════════╝
 
-⚡ Technology Stack
-Layer	Technologies
-Cloud Infrastructure	AWS EC2, VPC, WAF, ALB
-Infrastructure as Code	Terraform
-Containerization	Docker, Docker Compose
-Backend	Python, FastAPI
-Background Processing	Redis, RQ
-Web Server	Nginx
-Monitoring	Prometheus
-Visualization	Grafana
-Load Testing	k6
-Automation	Bash, GitHub Actions
-📂 Project Structure
+
+<h2 align="center">⚡ 03 | TECHNOLOGY STACK</h2>
+
+<div align="center">
+
+<table>
+<tr>
+<th>TECHNOLOGY</th>
+<th>ROLE</th>
+</tr>
+<tr>
+<td>☁️ AWS</td>
+<td>Cloud Infrastructure</td>
+</tr>
+<tr>
+<td>🏗️ Terraform</td>
+<td>Infrastructure as Code</td>
+</tr>
+<tr>
+<td>🐳 Docker</td>
+<td>Containerization</td>
+</tr>
+<tr>
+<td>🐍 Python</td>
+<td>Backend Development</td>
+</tr>
+<tr>
+<td>⚡ FastAPI</td>
+<td>API Framework</td>
+</tr>
+<tr>
+<td>🔴 Redis</td>
+<td>Background Job Queue</td>
+</tr>
+<tr>
+<td>🌐 Nginx</td>
+<td>Web Server</td>
+</tr>
+<tr>
+<td>📊 Prometheus</td>
+<td>Metrics Collection</td>
+</tr>
+<tr>
+<td>📈 Grafana</td>
+<td>Monitoring Dashboard</td>
+</tr>
+<tr>
+<td>🔥 k6</td>
+<td>Load Testing</td>
+</tr>
+<tr>
+<td>🔄 GitHub Actions</td>
+<td>CI Automation</td>
+</tr>
+</table>
+
+</div>
+
+<h2 align="center">📂 04 | PROJECT STRUCTURE</h2>
+
 text
 Edxso-studio/
 │
@@ -137,149 +248,195 @@ Edxso-studio/
 ├── docker-compose.yml
 └── README.md
 
-🛡️ AWS Security – Web Application Firewall
 
-AWS WAF provides an additional security layer to help protect the application against common web attacks and excessive request traffic.
+<h2 align="center">🛡️ 05 | AWS SECURITY</h2>
 
-WAF Configuration
+<div align="center">
+
+<h3>🔐 WEB APPLICATION FIREWALL</h3>
+
+<img src="https://img.shields.io/badge/AWS_WAF-REGIONAL-orange?style=for-the-badge&logo=amazonaws" />
+
+</div>
+
 Configuration	Value
 WAF Scope	REGIONAL
-Managed Rules	AWS Common Rule Set
-Rate Limiting	1,000 requests / 5 minutes
+Managed Rules	Common Rule Set
+Rate Limit	1,000 requests / 5 minutes
 Integration	Application Load Balancer
 Protection	Web traffic filtering
-Security Best Practices
-Use AWS security groups with minimum required access.
-Restrict SSH access to trusted IP addresses.
-Keep monitoring interfaces private.
-Avoid exposing Redis publicly.
-Use secure environment variables for application secrets.
-Enable HTTPS for production traffic.
-🐳 Docker Deployment
 
-Docker is used to package and run application services in isolated containers.
+Security Features
 
-Pull Docker Image
+AWS Managed Common Rule Set.
+IP-based rate limiting.
+Regional Web ACL.
+Application Load Balancer association.
+
+Security Recommendations
+
+Restrict SSH to trusted IP addresses.
+Keep Redis private.
+Protect Grafana and Prometheus endpoints.
+Avoid exposing administrative ports.
+Use secure environment variables.
+Enable HTTPS in production.
+
+<h2 align="center">🐳 06 | DOCKER DEPLOYMENT</h2>
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=docker" />
+
+<h3>CONTAINERIZED APPLICATION</h3>
+
+<a href="https://hub.docker.com/r/nitinpanwar6963/edxso-api">
+<img src="https://img.shields.io/badge/DOCKER_HUB-EDXSO--API-2496ED?style=for-the-badge&logo=docker" />
+</a>
+
+</div>
+
+Pull Image
+
 bash
 docker pull nitinpanwar6963/edxso-api:latest
 
-Start Application
+
+Start Services
+
 bash
 docker compose up -d --build
 
-Scale Background Workers
+
+Scale Workers
+
 bash
 docker compose up -d --scale worker=3
 
-Check Running Containers
+
+Check Containers
+
 bash
 docker compose ps
 
-View Application Logs
+
+View Logs
+
 bash
 docker compose logs -f
 
-Docker Hub Repository
 
-View Edxso API on Docker Hub
+Stop Services
 
-☁️ Terraform – Infrastructure Provisioning
+bash
+docker compose down
 
-Terraform automates AWS infrastructure creation and management.
 
-Initialize Terraform
+<h2 align="center">☁️ 07 | TERRAFORM INFRASTRUCTURE</h2>
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=terraform,aws" />
+
+<h3>INFRASTRUCTURE AS CODE</h3>
+
+</div>
+
 bash
 cd terraform
 
 terraform init
 
-Format Configuration
-bash
 terraform fmt -check -recursive
 
-Validate Configuration
-bash
 terraform validate
 
-Generate Infrastructure Plan
-bash
 terraform plan
 
-Deploy AWS Infrastructure
-bash
 terraform apply
 
 
-Review the infrastructure plan before approving deployment.
+Terraform automates AWS infrastructure provisioning and management.
 
-⚙️ Automated EC2 Bootstrap
+<h2 align="center">⚙️ 08 | EC2 AUTOMATION</h2>
 
-The edxso.sh script automates the EC2 application setup process.
+The edxso.sh bootstrap script automates:
 
-Automation Tasks
-Update system packages.
-Install Docker.
-Install Docker Compose.
-Install Git.
-Clone the application repository.
-Pull the required Docker image.
-Start application services.
-Configure three RQ background workers.
+System package updates.
+Docker installation.
+Docker Compose installation.
+Git installation.
+Application repository cloning.
+Docker image pulling.
+Application startup.
+Three RQ worker configuration.
 
-This reduces manual configuration and helps maintain a consistent deployment process.
-
-📊 Monitoring & Observability
-
-The project uses Prometheus and Grafana to collect and visualize application metrics.
+<h2 align="center">📊 09 | MONITORING & OBSERVABILITY</h2>
 
 <div align="center">
 
-!Prometheus !Grafana
+<img src="https://img.shields.io/badge/PROMETHEUS-METRICS-E6522C?style=for-the-badge&logo=prometheus" />
+
+<img src="https://img.shields.io/badge/GRAFANA-VISUALIZATION-F46800?style=for-the-badge&logo=grafana" />
 
 </div>
 
-Monitoring Components
 Component	Responsibility
 Prometheus	Metrics collection
 Grafana	Monitoring dashboards
-alerts.yml	Alert rule configuration
+alerts.yml	Alert rules
 prometheus.yml	Prometheus configuration
 datasource.yml	Grafana data source
 dashboard.yml	Dashboard provisioning
+
 Monitoring Objectives
-Application performance monitoring.
-Infrastructure resource visibility.
-Service availability monitoring.
-Metrics visualization.
-Alert rule management.
-📈 Load Testing with k6
 
-The project includes k6-based load testing to evaluate application performance under concurrent traffic.
+Application metrics.
+Infrastructure visibility.
+Service monitoring.
+Performance observation.
+Alert management.
 
-Execute Load Test
+<h2 align="center">📈 10 | PERFORMANCE TESTING</h2>
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=k6" />
+
+<h3>LOAD TESTING WITH K6</h3>
+
+</div>
+
 bash
 k6 run loadtest/k6_generate.js
 
-Performance Evaluation
+
+Performance evaluation:
+
 HTTP request performance.
 Response time.
 Request success rate.
 Concurrent traffic handling.
-Application behavior under load.
-🔄 CI Automation – GitHub Actions
+Application performance.
 
-GitHub Actions automates Terraform configuration validation.
+<h2 align="center">🔄 11 | GITHUB ACTIONS CI</h2>
+
+<div align="center">
+
+<img src="https://skillicons.dev/icons?i=githubactions" />
+
+</div>
 
 CI Workflow
+
 Checkout repository.
-Set up Terraform.
-Check Terraform formatting.
+Setup Terraform.
+Run formatting checks.
 Initialize Terraform without backend.
 Validate Terraform configuration.
 
-This workflow helps detect configuration issues before infrastructure deployment.
+<h2 align="center">🔌 12 | NETWORK CONFIGURATION</h2>
 
-🔌 Network Configuration
 Port	Service
 22	SSH
 100	Nginx
@@ -287,11 +444,11 @@ Port	Service
 3000	Grafana
 9090	Prometheus
 
-Security Note: Administrative and monitoring ports should only be accessible from trusted networks. Redis should remain private.
+<blockquote>
+🔐 Security: Administrative and monitoring ports should only be accessible from trusted networks. Redis should not be publicly exposed.
+</blockquote>
 
-🧹 Infrastructure Cleanup
-
-To remove Terraform-managed infrastructure:
+<h2 align="center">🧹 13 | INFRASTRUCTURE CLEANUP</h2>
 
 bash
 cd terraform
@@ -299,38 +456,63 @@ cd terraform
 terraform destroy
 
 
-Review the destruction plan carefully before confirming.
+Review the destruction plan before confirming.
 
-🚀 Future Improvements
-Implement HTTPS using AWS Certificate Manager.
-Introduce Auto Scaling Groups.
-Deploy workloads across multiple Availability Zones.
-Add centralized logging.
-Integrate AWS CloudWatch.
-Implement automated application deployment.
-Introduce remote Terraform state management.
-Add automated security scanning.
-Improve secrets management with AWS Secrets Manager.
-👨‍💻 Project Highlights
-Capability	Implementation
-Cloud Infrastructure	AWS
-Infrastructure Automation	Terraform
-Application Deployment	Docker
-Backend Development	FastAPI
-Background Processing	Redis + RQ
-Web Security	AWS WAF
-Monitoring	Prometheus + Grafana
-Load Testing	k6
-CI Automation	GitHub Actions
+<h2 align="center">🚀 14 | FUTURE IMPROVEMENTS</h2>
+
+HTTPS using AWS Certificate Manager.
+AWS Auto Scaling Groups.
+Multi-AZ deployment.
+Centralized logging.
+AWS CloudWatch integration.
+AWS Secrets Manager.
+Remote Terraform state.
+Automated security scanning.
+Advanced CI/CD pipelines.
+
+<h2 align="center">👨‍💻 15 | PROJECT HIGHLIGHTS</h2>
 
 <div align="center">
 
-⚡ Built for Cloud. Automated with DevOps.
+<table>
+<tr>
+<td align="center">☁️<br/><b>AWS CLOUD</b></td>
+<td align="center">🏗️<br/><b>TERRAFORM</b></td>
+<td align="center">🐳<br/><b>DOCKER</b></td>
+</tr>
+<tr>
+<td align="center">⚡<br/><b>FASTAPI</b></td>
+<td align="center">🔴<br/><b>REDIS</b></td>
+<td align="center">🛡️<br/><b>AWS WAF</b></td>
+</tr>
+<tr>
+<td align="center">📊<br/><b>PROMETHEUS</b></td>
+<td align="center">📈<br/><b>GRAFANA</b></td>
+<td align="center">🔄<br/><b>CI AUTOMATION</b></td>
+</tr>
+</table>
 
-Edxso-Studio – AWS Infrastructure & DevOps Automation
+</div>
 
-AWS · Terraform · Docker · FastAPI · Redis · Prometheus · Grafana
+<div align="center">
 
-⭐ If you find this project useful, consider giving it a star!
+<h1>⚡ BUILT FOR CLOUD.</h1>
+<h1>🔥 AUTOMATED WITH DEVOPS.</h1>
+
+<h3>EDXSO-STUDIO</h3>
+
+<p>
+AWS • TERRAFORM • DOCKER • FASTAPI • REDIS
+<br/>
+PROMETHEUS • GRAFANA • GITHUB ACTIONS
+</p>
+
+<img src="https://img.shields.io/badge/CLOUD-ENGINEERING-blue?style=for-the-badge" />
+<img src="https://img.shields.io/badge/DEVOPS-AUTOMATION-purple?style=for-the-badge" />
+<img src="https://img.shields.io/badge/INFRASTRUCTURE-AS--CODE-orange?style=for-the-badge" />
+
+<br/><br/>
+
+<strong>⭐ Thanks for visiting Edxso-Studio!</strong>
 
 </div>
