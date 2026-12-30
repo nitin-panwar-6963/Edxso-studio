@@ -1,38 +1,27 @@
-# 🚀 Edxso-studio | AWS Infrastructure & DevOps Automation
+Edxso-studio | AWS Infrastructure & DevOps Automation
 
-<div align="center">
-
-<img src="https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws" />
+<div align="center"><img src="https://img.shields.io/badge/AWS-Cloud-orange?style=for-the-badge&logo=amazonaws" />
 <img src="https://img.shields.io/badge/Terraform-IaC-844FBA?style=for-the-badge&logo=terraform" />
 <img src="https://img.shields.io/badge/Docker-Containers-2496ED?style=for-the-badge&logo=docker" />
 <img src="https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi" />
 <img src="https://img.shields.io/badge/Prometheus-Monitoring-E6522C?style=for-the-badge&logo=prometheus" />
-<img src="https://img.shields.io/badge/Grafana-Dashboards-F46800?style=for-the-badge&logo=grafana" />
+<img src="https://img.shields.io/badge/Grafana-Dashboards-F46800?style=for-the-badge&logo=grafana" />Building scalable, secure and monitored cloud infrastructure.
 
-### Building scalable, secure and monitored cloud infrastructure.
+Terraform | AWS | Docker | Redis | FastAPI | Prometheus | Grafana | GitHub Actions
 
-**Terraform | AWS | Docker | Redis | FastAPI | Prometheus | Grafana | GitHub Actions**
+""Docker Hub" (https://img.shields.io/badge/Docker_Hub-edxso--api-2496ED?style=for-the-badge&logo=docker)" (https://hub.docker.com/r/nitinpanwar6963/edxso-api)
 
-</div>
+</div>---
 
----
-
-## 🌐 Project Overview
+🌐 Project Overview
 
 Edxso-studio is a cloud infrastructure and automation project designed to deploy and manage a containerized application on AWS.
 
 It combines Infrastructure as Code, container orchestration, background job processing, web application security, monitoring, and load testing into one DevOps workflow.
 
-## 🏗️ 3D Infrastructure Architecture
+🏗️ Infrastructure Architecture
 
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=aws,terraform,docker,python,redis,nginx,prometheus,grafana" />
-
-</div>
-
-```text
-                         ┌─────────────────┐
+<div align="center"><img src="https://skillicons.dev/icons?i=aws,terraform,docker,python,redis,nginx,prometheus,grafana" /></div>                         ┌─────────────────┐
                          │      USERS      │
                          └────────┬────────┘
                                   │
@@ -61,36 +50,29 @@ It combines Infrastructure as Code, container orchestration, background job proc
                     │  100     8000      │      │
                     │                    │      │
                     │                RQ WORKERS │
-                    │                 × 3      │
+                    │                   × 3     │
                     │                           │
                     │   ┌──────────┐ ┌────────┐ │
                     │   │PROMETHEUS│ │GRAFANA │ │
-                    │   │   9090   │ │ 3000  │ │
+                    │   │   9090   │ │ 3000   │ │
                     │   └──────────┘ └────────┘ │
                     └───────────────────────────┘
-```
 
-## ⚡ Technology Stack
+⚡ Technology Stack
 
-<div align="center">
+Layer| Technologies
+Cloud| AWS EC2, VPC, WAF, ALB
+Infrastructure| Terraform
+Containers| Docker, Docker Compose
+Backend| Python, FastAPI
+Background Jobs| Redis, RQ
+Web Server| Nginx
+Monitoring| Prometheus, Grafana
+Load Testing| k6
+Automation| Bash, GitHub Actions
 
-| Layer | Technologies |
-|:---:|:---|
-| Cloud | AWS EC2, VPC, WAF, ALB |
-| Infrastructure | Terraform |
-| Containers | Docker, Docker Compose |
-| Backend | Python, FastAPI |
-| Background Jobs | Redis, RQ |
-| Web Server | Nginx |
-| Monitoring | Prometheus, Grafana |
-| Load Testing | k6 |
-| Automation | Bash, GitHub Actions |
+📂 Project Structure
 
-</div>
-
-## 📂 Project Structure
-
-```text
 Edxso-studio/
 │
 ├── api/
@@ -133,67 +115,77 @@ Edxso-studio/
 │
 ├── docker-compose.yml
 └── README.md
-```
 
-## 🛡️ AWS Security — WAF
+🛡️ AWS Security — WAF
 
 - Regional AWS WAF Web ACL.
 - AWS Managed Common Rule Set.
 - IP-based rate limiting.
 - Configured association with Application Load Balancer.
 
-| Configuration | Value |
-|---|---|
-| WAF Scope | REGIONAL |
-| Managed Rules | Common Rule Set |
-| Rate Limit | 1,000 requests / 5 minutes |
-| Integration | Application Load Balancer |
+Configuration| Value
+WAF Scope| REGIONAL
+Managed Rules| Common Rule Set
+Rate Limit| 1,000 requests / 5 minutes
+Integration| Application Load Balancer
 
-## 🐳 Docker Deployment
+🐳 Docker Deployment
+
+The application backend Docker image is published on Docker Hub.
+
+Docker Hub Repository:
+
+""Docker Hub Repository" (https://img.shields.io/badge/Docker_Hub-View_Repository-2496ED?style=for-the-badge&logo=docker)" (https://hub.docker.com/r/nitinpanwar6963/edxso-api)
+
+Pull Docker Image:
+
+docker pull nitinpanwar6963/edxso-api:latest
 
 Start application services:
 
-```bash
 docker compose up -d --build
-```
 
 Scale background workers:
 
-```bash
 docker compose up -d --scale worker=3
-```
 
-Check containers:
+Check running containers:
 
-```bash
 docker compose ps
-```
 
-View logs:
+View application logs:
 
-```bash
 docker compose logs -f
-```
 
-## ☁️ Terraform Infrastructure Deployment
+☁️ Terraform Infrastructure Deployment
 
-```bash
+Navigate to the Terraform directory:
+
 cd terraform
+
+Initialize Terraform:
 
 terraform init
 
+Format configuration:
+
 terraform fmt -check -recursive
+
+Validate configuration:
 
 terraform validate
 
+Preview infrastructure changes:
+
 terraform plan
 
+Deploy AWS infrastructure:
+
 terraform apply
-```
 
-## ⚙️ Automated EC2 Bootstrap
+⚙️ Automated EC2 Bootstrap
 
-The `edxso.sh` script automates:
+The "edxso.sh" script automates:
 
 - System package updates.
 - Docker and Docker Compose installation.
@@ -202,34 +194,25 @@ The `edxso.sh` script automates:
 - Docker image pulling.
 - Application startup with three RQ workers.
 
-## 📊 Monitoring & Observability
+📊 Monitoring & Observability
 
-<div align="center">
+<div align="center"><img src="https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus" />
+<img src="https://img.shields.io/badge/Grafana-Visualization-F46800?style=for-the-badge&logo=grafana" /></div>Component| Responsibility
+Prometheus| Metrics collection
+Grafana| Monitoring dashboards
+alerts.yml| Alert rules
+datasource.yml| Grafana data source
+dashboard.yml| Dashboard provisioning
 
-<img src="https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=for-the-badge&logo=prometheus" />
-<img src="https://img.shields.io/badge/Grafana-Visualization-F46800?style=for-the-badge&logo=grafana" />
+📈 Load Testing
 
-</div>
+Powered by k6 to evaluate application performance under concurrent traffic.
 
-| Component | Responsibility |
-|---|---|
-| Prometheus | Metrics collection |
-| Grafana | Monitoring dashboards |
-| alerts.yml | Alert rules |
-| datasource.yml | Grafana data source |
-| dashboard.yml | Dashboard provisioning |
+Run load tests:
 
-## 📈 Load Testing
-
-Powered by k6.
-
-```bash
 k6 run loadtest/k6_generate.js
-```
 
-Evaluate application performance under concurrent traffic.
-
-## 🔄 CI — GitHub Actions
+🔄 CI — GitHub Actions
 
 Terraform validation workflow:
 
@@ -239,32 +222,31 @@ Terraform validation workflow:
 4. Initialize Terraform without backend.
 5. Validate Terraform configuration.
 
-## 🔌 Network Configuration
+🔌 Network Configuration
 
-| Port | Service |
-|:---:|---|
-| 22 | SSH |
-| 100 | Nginx |
-| 8000 | FastAPI |
-| 3000 | Grafana |
-| 9090 | Prometheus |
+Port| Service
+22| SSH
+100| Nginx
+8000| FastAPI
+3000| Grafana
+9090| Prometheus
 
-Restrict administrative and monitoring ports to trusted networks.
+Security Note: Restrict administrative and monitoring ports to trusted networks.
 
-## 🧹 Infrastructure Cleanup
+🧹 Infrastructure Cleanup
 
-```bash
+To remove the Terraform-managed infrastructure:
+
 cd terraform
 
 terraform destroy
-```
 
 ---
 
-<div align="center">
+<div align="center">⚡ Built for Cloud. Automated with DevOps.
 
-### ⚡ Built for Cloud. Automated with DevOps.
+AWS · Terraform · Docker · FastAPI · Redis · Prometheus · Grafana
 
-**AWS · Terraform · Docker · FastAPI · Redis · Prometheus · Grafana**
+Docker Hub: "nitinpanwar6963/edxso-api" (https://hub.docker.com/r/nitinpanwar6963/edxso-api)
 
 </div>
