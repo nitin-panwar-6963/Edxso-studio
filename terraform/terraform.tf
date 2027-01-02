@@ -1,5 +1,3 @@
-# Providers
-
 terraform {
   required_providers {
     aws = {
@@ -12,5 +10,3 @@ terraform {
 provider "aws" {
   region = "ap-south-1"
 }
-
-     
